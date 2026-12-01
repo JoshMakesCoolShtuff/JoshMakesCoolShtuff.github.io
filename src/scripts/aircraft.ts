@@ -246,7 +246,6 @@ interface Model {
   fighter?: boolean;        // agile enough for full aileron rolls
   tips: (t: number) => V[]; // right wingtip(s) for vapor trails (mirrored to the left)
   mach: number;             // cruise Mach for the HUD
-  specs: [string, string][]; // spec card on the hangar page
 }
 /** Nozzles given for the right side (y > 0) are mirrored; `sh` maps raw units onto a normalized model. */
 const nozzles = (pts: V[], r: number, sh?: Shape): Exhaust[] =>
@@ -258,36 +257,26 @@ const b1Tip = (t: number): V[] => {
 };
 const MODELS: Model[] = [
   { name: 'B-1B Lancer', label: 'Wing sweep', value: (t) => `${sweepAt(t).toFixed(1)}°`, segs: (t) => b1Body.s.concat(b1Wings(sweepAt(t))),
-    dwell: 16, scale: 1, exhausts: nozzles([[-0.47, 0.137, -0.085], [-0.47, 0.183, -0.085]], 0.02), burner: true, tips: b1Tip, mach: 0.85,
-    specs: [['Role', 'Strategic bomber'], ['First flight', '1984'], ['Crew', '4'], ['Top speed', 'Mach 1.25'], ['Wingspan', '137 ft spread · 79 ft swept'], ['Engines', '4 × GE F101 afterburning turbofans']] },
+    dwell: 16, scale: 1, exhausts: nozzles([[-0.47, 0.137, -0.085], [-0.47, 0.183, -0.085]], 0.02), burner: true, tips: b1Tip, mach: 0.85 },
   { name: 'F-14 Tomcat', label: 'Wing sweep', value: (t) => `${f14SweepAt(t).toFixed(1)}°`, segs: (t) => f14.s.concat(f14Wings(t)), dwell: 13, scale: 1,
-    exhausts: nozzles([[-29.2, 4.5, -0.2]], 1.5, f14), burner: true, fighter: true, tips: f14Tip, mach: 0.9,
-    specs: [['Role', 'Carrier-based fighter'], ['First flight', '1970'], ['Crew', '2'], ['Top speed', 'Mach 2.34'], ['Wingspan', '64 ft spread · 38 ft swept'], ['Engines', '2 × afterburning turbofans']] },
+    exhausts: nozzles([[-29.2, 4.5, -0.2]], 1.5, f14), burner: true, fighter: true, tips: f14Tip, mach: 0.9 },
   { name: 'A-10 Thunderbolt II', label: 'Role', value: () => 'Close air support', segs: () => a10.s, dwell: 12, scale: 0.98,
-    exhausts: nozzles([[-16.7, 5.2, 4.6]], 1.6, a10), burner: false, fighter: true, tips: () => [a10.tf([-1, 28.7, -0.4])], mach: 0.45,
-    specs: [['Role', 'Close air support'], ['First flight', '1972'], ['Crew', '1'], ['Gun', 'GAU-8 Avenger, 30 mm'], ['Wingspan', '57 ft 6 in'], ['Engines', '2 × GE TF34 turbofans']] },
+    exhausts: nozzles([[-16.7, 5.2, 4.6]], 1.6, a10), burner: false, fighter: true, tips: () => [a10.tf([-1, 28.7, -0.4])], mach: 0.45 },
   { name: 'P-51 Mustang', label: 'Engine', value: () => 'Packard Merlin', segs: (t) => p51.s.concat(p51Prop(t)), dwell: 12, scale: 1,
-    exhausts: nozzles([[11, 2.2, 0.8]], 0.5, p51), burner: false, fighter: true, tips: () => [p51.tf([1, 18.5, -0.3])], mach: 0.55,
-    specs: [['Role', 'Long-range escort fighter'], ['First flight', '1940'], ['Crew', '1'], ['Top speed', '437 mph (P-51D)'], ['Wingspan', '37 ft'], ['Engine', 'Packard V-1650 Merlin V-12']] },
+    exhausts: nozzles([[11, 2.2, 0.8]], 0.5, p51), burner: false, fighter: true, tips: () => [p51.tf([1, 18.5, -0.3])], mach: 0.55 },
   { name: 'B-2 Spirit', label: 'Wingspan', value: () => '172 ft', segs: () => b2.s, dwell: 12, scale: 1.05, elev: 40,
-    exhausts: nozzles([[-16.5, 17, 1]], 2, b2), burner: false, tips: () => [b2.tf([-28, 86, 0.6])], mach: 0.78,
-    specs: [['Role', 'Stealth strategic bomber'], ['First flight', '1989'], ['Crew', '2'], ['Speed', 'High subsonic'], ['Wingspan', '172 ft'], ['Engines', '4 × GE F118 turbofans']] },
+    exhausts: nozzles([[-16.5, 17, 1]], 2, b2), burner: false, tips: () => [b2.tf([-28, 86, 0.6])], mach: 0.78 },
   { name: 'C-130 Hercules', label: 'Role', value: () => 'Tactical airlift', segs: (t) => c130.s.concat(c130Props(t)), dwell: 12, scale: 1, elev: 26,
-    exhausts: [], burner: false, tips: () => [c130.tf([5, 66, 6.8])], mach: 0.5,
-    specs: [['Role', 'Tactical airlift'], ['First flight', '1954'], ['Engines', '4 × turboprops'], ['Wingspan', '132 ft 7 in'], ['Known for', 'Short, rough-field landings'], ['In service', 'Since the 1950s']] },
+    exhausts: [], burner: false, tips: () => [c130.tf([5, 66, 6.8])], mach: 0.5 },
   { name: 'F-22 Raptor', label: 'Top speed', value: () => 'Mach 2+', segs: () => f22.s, dwell: 12, scale: 0.98,
-    exhausts: nozzles([[-30.2, 2.5, 0]], 1.1, f22), burner: true, fighter: true, tips: () => [f22.tf([-9, 22.25, 0])], mach: 0.95,
-    specs: [['Role', 'Air superiority'], ['First flight', '1997'], ['Crew', '1'], ['Top speed', 'Mach 2+'], ['Wingspan', '44 ft 6 in'], ['Engines', '2 × P&W F119, thrust vectoring']] },
+    exhausts: nozzles([[-30.2, 2.5, 0]], 1.1, f22), burner: true, fighter: true, tips: () => [f22.tf([-9, 22.25, 0])], mach: 0.95 },
   { name: 'X-15', label: 'Top speed', value: () => 'Mach 6.7', segs: () => x15.s, dwell: 12, scale: 1,
-    exhausts: [{ p: x15.tf([-25.6, 0, 0]), r: 1.7 * x15.k }], burner: true, tips: () => [x15.tf([-9.5, 11.2, 0])], mach: 2.2,
-    specs: [['Role', 'Hypersonic research'], ['First flight', '1959'], ['Crew', '1'], ['Top speed', 'Mach 6.7'], ['Wingspan', '22 ft'], ['Engine', 'XLR99 rocket']] },
+    exhausts: [{ p: x15.tf([-25.6, 0, 0]), r: 1.7 * x15.k }], burner: true, tips: () => [x15.tf([-9.5, 11.2, 0])], mach: 2.2 },
   { name: 'SR-71 Blackbird', label: 'Top speed', value: () => 'Mach 3.3', segs: () => sr71.s, dwell: 12, scale: 1,
-    exhausts: nozzles([[-48.6, 13.5, 0]], 2.3, sr71), burner: true, tips: () => [sr71.tf([-38, 27.8, 0])], mach: 3.1,
-    specs: [['Role', 'Strategic reconnaissance'], ['First flight', '1964'], ['Crew', '2'], ['Top speed', 'Mach 3.2+'], ['Wingspan', '55 ft 7 in'], ['Engines', '2 × P&W J58']] },
+    exhausts: nozzles([[-48.6, 13.5, 0]], 2.3, sr71), burner: true, tips: () => [sr71.tf([-38, 27.8, 0])], mach: 3.1 },
 ];
 const FADE = 1.8; // seconds for the scan-line swap between aircraft
 type EngineKind = 'jet' | 'prop' | 'rocket';
-const slugOf = (m: Model) => m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const engineOf = (m: Model): EngineKind => (/P-51|C-130/.test(m.name) ? 'prop' : m.name === 'X-15' ? 'rocket' : 'jet');
 
 /* ---------- optional engine sound (Web Audio, synthesized, off until the visitor turns it on) ---------- */
@@ -361,21 +350,16 @@ export function mountAircraft(wrap: HTMLElement) {
   const hdgOut = $('[data-hdg]'), bnkOut = $('[data-bnk]'), thrOut = $('[data-thr]'), machOut = $('[data-mach]');
   const horizon = wrap.querySelector<SVGGElement>('[data-horizon]');
   const N = MODELS.length;
-  const hangar = wrap.dataset.hangar === 'true'; // hangar page: no auto-cycling, pick from a list
   const pipBox = wrap.querySelector<HTMLElement>('[data-pips]');
   if (pipBox) pipBox.innerHTML = MODELS.map(() => '<i data-pip></i>').join('');
   const pips = [...wrap.querySelectorAll<HTMLElement>('[data-pip]')];
-  const specBox = wrap.dataset.specs ? document.querySelector<HTMLElement>(wrap.dataset.specs) : null;
-  const listBox = wrap.dataset.list ? document.querySelector<HTMLElement>(wrap.dataset.list) : null;
   const soundBtn = wrap.querySelector<HTMLButtonElement>('[data-sound]');
   let sound: EngineSound | null = null, soundOn = false;
-  // hangar deep link: /hangar/?aircraft=f-14-tomcat
-  const wanted = hangar ? MODELS.findIndex((m) => slugOf(m) === new URLSearchParams(location.search).get('aircraft')) : -1;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let size = 0, dpr = 1, visible = true, raf = 0, lastT = 0, textAt = 0;
   let color = '#cfb991', dark = true;
-  let current = Math.max(0, wanted), prevIdx = N - 1, target: number | null = null, since = -1, skip = false, intro = !reduced, shownName = '', hudModel = MODELS[0];
+  let current = 0, prevIdx = N - 1, target: number | null = null, since = -1, skip = false, intro = !reduced, shownName = '', hudModel = MODELS[0];
   // pointer drag: spin with momentum, tilt the camera; a short tap switches aircraft
   let dragYaw = 0, yawVel = 0, elevOff = 0, dragging = false, moved = 0, lastX = 0, lastY = 0, lastMoveT = 0;
 
@@ -587,7 +571,7 @@ export function mountAircraft(wrap: HTMLElement) {
     if (since < 0) since = reduced ? time - FADE * 1000 : time;
     let m = MODELS[current];
     if (target === current) target = null;
-    if (!reduced && (skip || target !== null || (!hangar && (time - since) / 1000 > m.dwell))) {
+    if (!reduced && (skip || target !== null || (time - since) / 1000 > m.dwell)) {
       prevIdx = current; current = target ?? (current + 1) % N; target = null;
       skip = false; intro = false; since = time; m = MODELS[current];
     }
@@ -633,9 +617,6 @@ export function mountAircraft(wrap: HTMLElement) {
       if (titleOut) titleOut.textContent = m.name;
       if (labelOut) labelOut.textContent = m.label;
       pips.forEach((p, i) => p.toggleAttribute('data-on', i === current));
-      if (specBox) specBox.innerHTML = `<h2>${m.name}</h2><dl>${m.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-      listBox?.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === current)));
-      if (hangar && !first) { const u = new URL(location.href); u.searchParams.set('aircraft', slugOf(m)); history.replaceState(null, '', u); }
       hud?.classList.remove('swap');
     };
     if (first || reduced) return apply();
@@ -647,14 +628,6 @@ export function mountAircraft(wrap: HTMLElement) {
     i = ((i % N) + N) % N;
     if (reduced) { prevIdx = current; current = i; redraw(); } else target = i;
   };
-  if (listBox) {
-    listBox.innerHTML = MODELS.map((m, i) => `<button type="button" aria-pressed="${i === current}">${m.name}</button>`).join('');
-    listBox.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => goto(i)));
-  }
-  if (hangar) addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') goto(current + 1);
-    if (e.key === 'ArrowLeft') goto(current - 1);
-  });
   soundBtn?.addEventListener('pointerdown', (e) => e.stopPropagation());
   soundBtn?.addEventListener('click', () => {
     soundOn = !soundOn;
