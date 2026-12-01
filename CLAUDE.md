@@ -14,6 +14,7 @@ Anything under "Not yet decided" must not be implemented or guessed. Ask Josh.
 - Start from my friend's Astro draft (https://corrigk.github.io/joshua-portfolio). The draft is served under `/joshua-portfolio/`; this site is served from the root.
 - Hosted on GitHub Pages.
 - All my project info is public.
+- Remove the draft's placeholder projects. No placeholder projects on the live site.
 
 ## Function and form (decided)
 - **Function:** closest to Thanh Tran's portfolio (https://thanhvtran.com).
@@ -42,7 +43,6 @@ Anything under "Not yet decided" must not be implemented or guessed. Ask Josh.
 
 ## Not yet decided (do not implement)
 - Which projects go on the site (no real content added yet)
-- Whether the draft's placeholder projects stay up until real content exists
 - Project page fields beyond the draft's template (e.g. role, result)
 - Track pages (tailored landing pages per job type) and whether tags stay as hidden data for them
 - Resume on the site (and which version)
