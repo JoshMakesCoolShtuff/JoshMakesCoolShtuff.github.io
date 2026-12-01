@@ -35,7 +35,7 @@ Add `src/content/projects/<slug>.md` (the file name becomes the URL). Frontmatte
 title: My Project
 summary: One line shown on cards.
 category: hardware        # hardware | software
-tags: [3d-printing, esp32]
+tags: [example-tag]
 featured: false           # true = may appear in home page highlights (first 3)
 date: 2026-03-01
 status: complete          # complete | in-progress | paused
@@ -44,9 +44,9 @@ coverAlt: Describe the image
 gallery:
   - { image: /uploads/a.jpg, alt: "What it shows", caption: "Optional" }
 links: { demo: https://..., repo: https://github.com/..., video: https://youtu.be/..., other: https://... }
-specs: [PLA, ESP32]       # tools / materials / tech
+specs: [Example tool]     # tools / materials / tech
 specSheet:                # optional datasheet table on the project page
-  - { label: Apogee, value: "4,200 ft" }
+  - { label: Example, value: "123" }
 ---
 Markdown description here.
 ```

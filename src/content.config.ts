@@ -11,7 +11,6 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     date: z.coerce.date(),
     status: z.enum(['complete', 'in-progress', 'paused']).default('complete'),
-    placeholder: z.boolean().default(false),
     cover: z.string(),
     coverAlt: z.string(),
     gallery: z.array(z.object({ image: z.string(), alt: z.string(), caption: z.string().optional() })).default([]),

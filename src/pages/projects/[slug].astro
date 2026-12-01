@@ -22,7 +22,6 @@ const linkItems = [
 ---
 <Base title={d.title} description={d.summary} image={d.cover}>
   <div class="fuel-gauge" aria-hidden="true"></div>
-  {d.placeholder && <div class="placeholder-note">Placeholder project: replace via the CMS.</div>}
   <article class="wrap" style="padding-block:3rem">
     <p><a href={url('/projects/')}>← All projects</a></p>
     <p class="meta"><span class="pill">{d.category}</span><span>{fmtDate(d.date)}</span><span class="pill alt">{d.status}</span></p>

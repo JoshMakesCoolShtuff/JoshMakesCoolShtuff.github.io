@@ -9,10 +9,8 @@ import { site, url, motif } from '../lib';
 
 const all = (await getCollection('projects')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const featured = all.filter((p) => p.data.featured).slice(0, 3);
-const hasPlaceholders = all.some((p) => p.data.placeholder);
 ---
 <Base>
-  {hasPlaceholders && <div class="placeholder-note">Demo content: projects below are placeholders.</div>}
   <section class="hero">
     <Starfield />
     <div class="wrap hero-grid">
