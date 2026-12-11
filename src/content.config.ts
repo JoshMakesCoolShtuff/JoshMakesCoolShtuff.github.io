@@ -33,7 +33,7 @@ const projects = defineCollection({
 
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
-  schema: z.object({ title: z.string(), intro: z.string().optional(), funTitle: z.string().optional(), funItems: z.array(z.string()).default([]) }),
+  schema: z.object({ title: z.string(), intro: z.string().optional() }),
 });
 
 

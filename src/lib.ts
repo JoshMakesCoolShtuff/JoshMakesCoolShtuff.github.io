@@ -2,7 +2,6 @@ import cfg from '../site.config.mjs';
 import site from './data/site.json';
 
 export { site };
-export const motif: 'aircraft' | 'space' = cfg.motif === 'aircraft' ? 'aircraft' : 'space';
 export const goatcounter: string = cfg.goatcounter || '';
 export const categoryOrder: string[] = cfg.categoryOrder || ['hardware', 'software'];
 export const base = (cfg.base || '').replace(/\/$/, '');

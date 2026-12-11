@@ -8,7 +8,7 @@ import '../styles/global.css';
 import barlow700 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
 import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import '../styles/fx.css';
-import { site, url, motif, base, goatcounter } from '../lib';
+import { site, url, goatcounter } from '../lib';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 interface Props { title?: string; description?: string; image?: string; }
@@ -18,7 +18,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(url(image), Astro.site).href;
 ---
 <!doctype html>
-<html lang="en" data-motif={motif} data-base={base}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
