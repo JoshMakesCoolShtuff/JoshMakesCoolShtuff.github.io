@@ -2,10 +2,9 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import HeroArt from '../components/HeroArt.astro';
-import AircraftArt from '../components/AircraftArt.astro';
 import Starfield from '../components/Starfield.astro';
 import { getCollection } from 'astro:content';
-import { site, url, motif } from '../lib';
+import { site, url } from '../lib';
 
 const all = (await getCollection('projects')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const featured = all.filter((p) => p.data.featured).slice(0, 3);
@@ -15,7 +14,6 @@ const featured = all.filter((p) => p.data.featured).slice(0, 3);
     <Starfield />
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow reveal">Portfolio</p>
         <h1 class="reveal">{site.name}</h1>
         <p class="lead reveal">{site.tagline}</p>
         <div class="actions reveal">
@@ -24,7 +22,7 @@ const featured = all.filter((p) => p.data.featured).slice(0, 3);
           {site.resume && <a class="btn ghost" href={url(site.resume)} download>Résumé ↓</a>}
         </div>
       </div>
-      {motif === 'aircraft' ? <AircraftArt /> : <HeroArt />}
+      <HeroArt />
     </div>
   </section>
 

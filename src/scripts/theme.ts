@@ -15,3 +15,5 @@ btn?.addEventListener('click', () => {
   paint();
 });
 paint();
+
+export {};

@@ -93,59 +93,8 @@
 .copy-btn:hover { border-color: var(--gold); }
 
 /* 404 */
-.lost { min-height: 70vh; display: grid; align-items: center; }
-.lost .wrap { position: relative; }
-.drifter { position: absolute; right: 4%; top: 0; width: 140px; }
-@media (prefers-reduced-motion: no-preference) {
-  .drifter { animation: float 9s ease-in-out infinite; }
-  @keyframes float { 0%, 100% { transform: translate(0, 0) rotate(18deg); } 50% { transform: translate(-16px, 22px) rotate(38deg); } }
-}
-@media (max-width: 760px) { .drifter { position: static; margin-top: 2rem; width: 100px; } }
 
-/* Rotating aircraft wireframe (motif: aircraft) */
-.aircraft-art { position: relative; aspect-ratio: 1; --wire: light-dark(#7d5f30, #cfb991); }
-.aircraft-art canvas { display: block; width: 100%; height: 100%; color: var(--wire); }
-.hud { position: absolute; left: 6%; bottom: 6%; display: grid; gap: .15rem; font-size: .62rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
-.hud b { color: var(--accent); font-weight: 700; }
-.hud-title { color: var(--accent); font-family: var(--font-display); font-size: 1rem; letter-spacing: .12em; }
-.hud-corner { position: absolute; width: 18px; height: 18px; border: 1px solid var(--accent); opacity: .55; }
-.hud-corner.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-.hud-corner.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
-.hud-corner.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
-.hud-corner.br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
-@media (max-width: 760px) {
-  .aircraft-art { position: relative; right: auto; top: auto; width: 100%; max-width: 360px; opacity: 1; justify-self: center; margin-top: 1rem; }
-}
-
-.aircraft-art { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.aircraft-art.grabbing { cursor: grabbing; }
-.hud { transition: opacity .28s ease, transform .28s ease; }
-.hud.swap { opacity: 0; transform: translateY(4px); }
-.pips { display: flex; gap: 5px; margin-top: .35rem; }
-.pips i { width: 14px; height: 2px; background: var(--line-strong); transition: background .3s, width .3s; }
-.pips i[data-on] { background: var(--accent); width: 22px; }
-.hud b[data-thr] { transition: color .2s, text-shadow .2s; }
-.hud b[data-thr][data-hot] { color: #ff9a3c; text-shadow: 0 0 8px rgb(255 140 40 / .7); }
-.hud-hint { position: absolute; top: 4.5%; left: 6%; font-size: .58rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); opacity: 0; transition: opacity .3s; pointer-events: none; }
-.aircraft-art:hover .hud-hint { opacity: .85; }
-@media (hover: none) { .hud-hint { opacity: .55; } }
-.adi { position: absolute; top: 4%; right: 4%; width: 54px; height: 54px; pointer-events: none; overflow: visible; }
-.adi-ground { fill: var(--accent); opacity: .16; }
-.adi-line { stroke: var(--accent); stroke-width: 1; }
-.adi-ladder { stroke: var(--muted); stroke-width: .7; opacity: .8; }
-.adi-ring { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .6; }
-.adi-plane { fill: none; stroke: #daaa00; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.model-viewer { display: block; width: 100%; height: 440px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); --poster-color: transparent; }
-
-.hud-sound { position: absolute; right: 4%; bottom: 5%; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
-.hud-sound:hover, .hud-sound[aria-pressed='true'] { color: var(--accent); border-color: var(--gold); }
-.hud-sound .snd-on { display: none; }
-.hud-sound[aria-pressed='true'] .snd-on { display: inline; }
-.hud-sound[aria-pressed='true'] .snd-off { display: none; }
-
-/* ---------- Formation flyby / shooting star ---------- */
-.flyby { position: absolute; left: 0; z-index: 0; pointer-events: none; color: var(--accent); opacity: .55; }
-.flyby svg { display: block; overflow: visible; }
+/* ---------- Shooting star ---------- */
 .shooting-star { position: absolute; z-index: 0; width: 140px; height: 1.5px; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 85%, transparent)); border-radius: 2px; }
 
 /* ---------- Mission patch + blueprint dimension line ---------- */
