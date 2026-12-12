@@ -22,6 +22,18 @@ Anything under "Not yet decided" must not be implemented or guessed. Ask Josh.
 - Project and internship cards that link to more detailed pages.
 - Site links to each project's repo. The site page holds the recruiter write-up; the repo README holds technical depth. Do not pull READMEs into the site.
 
+## Experience (decided)
+- Professional experience is its own section, separate from projects: `/experience/`, in the main nav, with detail pages at `/experience/<slug>/`.
+- Experience cards use the same card format as project cards.
+- Experience fields: company, role, dates (start and end, or current), one-line summary, optional cover image.
+- With no entries, the Experience page shows "No experience yet."
+
+## Highlights and track pages (decided)
+- Homepage highlights are a hand-picked, ordered list of projects and/or experience entries in one file (`src/data/highlights.json`). No `featured` checkbox.
+- Track pages: one per job type (not per company), at `/for/<track>/`. Each is the homepage with its own hand-picked highlights; nothing else differs.
+- Track pages are hidden: not in the nav, not in the sitemap, marked noindex.
+- Highlights are hand-picked, not chosen by tags.
+
 ## Cut from the draft (decided)
 - Tag filter UI on the projects page
 - Projects-page search box
@@ -44,7 +56,6 @@ Anything under "Not yet decided" must not be implemented or guessed. Ask Josh.
 ## Not yet decided (do not implement)
 - Which projects go on the site (no real content added yet)
 - Project page fields beyond the draft's template (e.g. role, result)
-- Track pages (tailored landing pages per job type) and whether tags stay as hidden data for them
 - Resume on the site (and which version)
 - About and Contact content
 - How progress updates appear on in-progress projects

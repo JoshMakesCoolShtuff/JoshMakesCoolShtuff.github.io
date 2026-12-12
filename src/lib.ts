@@ -25,3 +25,13 @@ export function videoEmbed(link?: string): string | null {
 }
 
 export const fmtDate = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
+
+/** "Jan 2025 – Aug 2025", "Jan 2025 – Present", or just "Jan 2025" with no end. */
+export const fmtRange = (start: Date, end?: Date, current = false) =>
+  current ? `${fmtDate(start)} – Present` : end ? `${fmtDate(start)} – ${fmtDate(end)}` : fmtDate(start);
+
+/** Sort key for experience: current roles first, then by end (or start) date, newest first. */
+export const experienceOrder = (a: { data: { start: Date; end?: Date; current: boolean } }, b: typeof a) => {
+  const k = (e: typeof a) => (e.data.current ? Infinity : (e.data.end ?? e.data.start).getTime());
+  return k(b) - k(a) || b.data.start.getTime() - a.data.start.getTime();
+};

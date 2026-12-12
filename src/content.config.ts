@@ -8,7 +8,6 @@ const projects = defineCollection({
     summary: z.string(),
     category: z.enum(['hardware', 'software']),
     tags: z.array(z.string()).default([]),
-    featured: z.boolean().default(false),
     date: z.coerce.date(),
     status: z.enum(['complete', 'in-progress', 'paused']).default('complete'),
     cover: z.string(),
@@ -31,10 +30,24 @@ const projects = defineCollection({
   }),
 });
 
+const experience = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
+  schema: z.object({
+    company: z.string(),
+    role: z.string(),
+    summary: z.string(),
+    start: z.coerce.date(),
+    end: z.coerce.date().optional(),   // leave out with current: true
+    current: z.boolean().default(false),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+  }),
+});
+
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({ title: z.string(), intro: z.string().optional() }),
 });
 
 
-export const collections = { projects, pages };
+export const collections = { projects, experience, pages };

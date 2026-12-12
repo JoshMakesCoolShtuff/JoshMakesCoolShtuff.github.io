@@ -7,5 +7,6 @@ export default defineConfig({
   base: cfg.base || '/',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  // Track pages (/for/<track>/) are hidden: keep them out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/for/') })],
 });
