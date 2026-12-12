@@ -1,0 +1,13 @@
+---
+// Hidden track pages: the homepage with a track's hand-picked highlights.
+// Not linked from the site, left out of the sitemap, and marked noindex.
+import Home from '../../components/Home.astro';
+import { tracks, resolveHighlights } from '../../highlights';
+
+export function getStaticPaths() {
+  return Object.keys(tracks).map((track) => ({ params: { track } }));
+}
+const { track } = Astro.params;
+const highlights = await resolveHighlights(tracks[track!], `tracks.${track}`);
+---
+<Home highlights={highlights} noindex />

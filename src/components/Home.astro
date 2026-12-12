@@ -1,0 +1,53 @@
+---
+// Homepage body. Used by the homepage and by each hidden track page (/for/<track>/);
+// only the highlights differ.
+import Base from '../layouts/Base.astro';
+import ProjectCard from './ProjectCard.astro';
+import ExperienceCard from './ExperienceCard.astro';
+import HeroArt from './HeroArt.astro';
+import Starfield from './Starfield.astro';
+import { site, url } from '../lib';
+import type { Highlight } from '../highlights';
+interface Props { highlights: Highlight[]; noindex?: boolean }
+const { highlights, noindex = false } = Astro.props;
+---
+<Base noindex={noindex}>
+  <section class="hero">
+    <Starfield />
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="reveal">{site.name}</h1>
+        <p class="lead reveal">{site.tagline}</p>
+        <div class="actions reveal">
+          <a class="btn" href={url('/projects/')}>See all projects</a>
+          <a class="btn ghost" href={url('/about/')}>About me</a>
+          {site.resume && <a class="btn ghost" href={url(site.resume)} download>Résumé ↓</a>}
+        </div>
+      </div>
+      <HeroArt />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>Highlights</h2><a href={url('/projects/')}>All projects →</a></div>
+      {highlights.length > 0 ? (
+        <div class="grid">
+          {highlights.map((h) => h.kind === 'projects' ? <ProjectCard project={h.entry} eager /> : <ExperienceCard entry={h.entry} eager />)}
+        </div>
+      ) : (
+        <p class="empty">No highlights yet.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="intro-band">
+    <div class="wrap">
+      <p class="intro-text">{site.intro}</p>
+      <div class="actions">
+        <a class="btn" href={url('/projects/')}>Browse everything</a>
+        <a class="btn ghost" href={url('/contact/')}>Get in touch</a>
+      </div>
+    </div>
+  </section>
+</Base>

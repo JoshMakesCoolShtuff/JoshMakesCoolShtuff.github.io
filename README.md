@@ -36,7 +36,6 @@ title: My Project
 summary: One line shown on cards.
 category: hardware        # hardware | software
 tags: [example-tag]
-featured: false           # true = may appear in home page highlights (first 3)
 date: 2026-03-01
 status: complete          # complete | in-progress | paused
 cover: /uploads/my-project.jpg
@@ -70,6 +69,23 @@ Markdown description here.
 ```
 
 Images go in `public/uploads/` and are referenced as `/uploads/name.jpg`. On every deploy, `scripts/optimize-images.mjs` shrinks photos wider than 1920px and recompresses them (originals in the repo are untouched).
+
+## Highlights and track pages
+
+The homepage "Highlights" and the hidden track pages are set in `src/data/highlights.json`:
+
+```json
+{
+  "default": ["experience/example-co", "projects/my-project"],
+  "tracks": {
+    "propulsion": ["projects/my-project", "experience/example-co"]
+  }
+}
+```
+
+- `default` is the homepage. Each track builds a copy of the homepage at `/for/<track>/` (e.g. `/for/propulsion/`) with its own highlights, in the order listed.
+- Entries are `projects/<slug>` or `experience/<slug>` (the file name without `.md`). A typo stops the build with an error naming the entry.
+- Track pages are not linked from the site, are left out of the sitemap, and are marked noindex. Share the link directly.
 
 ## Live demos
 

@@ -8,7 +8,6 @@ const projects = defineCollection({
     summary: z.string(),
     category: z.enum(['hardware', 'software']),
     tags: z.array(z.string()).default([]),
-    featured: z.boolean().default(false),
     date: z.coerce.date(),
     status: z.enum(['complete', 'in-progress', 'paused']).default('complete'),
     cover: z.string(),
