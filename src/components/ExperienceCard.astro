@@ -1,0 +1,17 @@
+---
+import { url, fmtRange } from '../lib';
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'experience'>; eager?: boolean }
+const { entry: e, eager = false } = Astro.props;
+const d = e.data;
+---
+<article class="card">
+  <a class="card-link" href={url(`/experience/${e.id}/`)}>
+    {d.cover && <div class="card-img"><img src={url(d.cover)} alt={d.coverAlt ?? ''} width="800" height="500" loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>}
+    <div class="card-body">
+      <p class="meta"><span class="pill">{d.company}</span><span>{fmtRange(d.start, d.end, d.current)}</span></p>
+      <h3>{d.role}</h3>
+      <p>{d.summary}</p>
+    </div>
+  </a>
+</article>

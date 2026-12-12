@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { url, fmtRange, experienceOrder } from '../../lib';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('experience')).sort(experienceOrder);
+  return all.map((e, i) => ({
+    params: { slug: e.id },
+    props: { entry: e, newer: all[i - 1], older: all[i + 1] },
+  }));
+}
+const { entry, newer, older } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+---
+<Base title={`${d.role}, ${d.company}`} description={d.summary} image={d.cover}>
+  <article class="wrap" style="padding-block:3rem">
+    <p><a href={url('/experience/')}>← All experience</a></p>
+    <p class="meta"><span class="pill">{d.company}</span><span>{fmtRange(d.start, d.end, d.current)}</span></p>
+    <h1>{d.role}</h1>
+    <p class="muted" style="font-size:1.2rem;max-width:60ch">{d.summary}</p>
+    {d.cover && <img class="detail-cover" src={url(d.cover)} alt={d.coverAlt ?? ''} width="1280" height="720" decoding="async" />}
+    <div class="prose" style="margin-top:2rem"><Content /></div>
+
+    <nav class="prevnext" style="margin-top:4rem" aria-label="More experience">
+      {newer ? <a href={url(`/experience/${newer.id}/`)}><small>← Newer</small>{newer.data.role}, {newer.data.company}</a> : <span></span>}
+      {older && <a class="next" href={url(`/experience/${older.id}/`)}><small>Older →</small>{older.data.role}, {older.data.company}</a>}
+    </nav>
+  </article>
+</Base>

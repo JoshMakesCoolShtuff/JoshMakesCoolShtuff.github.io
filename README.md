@@ -51,6 +51,24 @@ specSheet:                # optional datasheet table on the project page
 Markdown description here.
 ```
 
+## Add or edit experience
+
+Add `src/content/experience/<slug>.md` (the file name becomes the URL). Frontmatter:
+
+```yaml
+---
+company: Example Co
+role: Example Intern
+summary: One line shown on cards.
+start: 2026-05-01
+end: 2026-08-01           # or leave out and set current: true
+current: false
+cover: /uploads/example.jpg   # optional
+coverAlt: Describe the image  # needed if cover is set
+---
+Markdown description here.
+```
+
 Images go in `public/uploads/` and are referenced as `/uploads/name.jpg`. On every deploy, `scripts/optimize-images.mjs` shrinks photos wider than 1920px and recompresses them (originals in the repo are untouched).
 
 ## Live demos

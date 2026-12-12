@@ -22,6 +22,12 @@ Anything under "Not yet decided" must not be implemented or guessed. Ask Josh.
 - Project and internship cards that link to more detailed pages.
 - Site links to each project's repo. The site page holds the recruiter write-up; the repo README holds technical depth. Do not pull READMEs into the site.
 
+## Experience (decided)
+- Professional experience is its own section, separate from projects: `/experience/`, in the main nav, with detail pages at `/experience/<slug>/`.
+- Experience cards use the same card format as project cards.
+- Experience fields: company, role, dates (start and end, or current), one-line summary, optional cover image.
+- With no entries, the Experience page shows "No experience yet."
+
 ## Cut from the draft (decided)
 - Tag filter UI on the projects page
 - Projects-page search box
